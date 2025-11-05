@@ -1,0 +1,36 @@
+# Databricks Asset Bundle configuration for Portfolio Battle Arena
+
+bundle:
+  name: portfolio-battle-arena
+
+workspace:
+  host: ${DATABRICKS_HOST}
+
+resources:
+  apps:
+    portfolio-battle-arena:
+      name: portfolio-battle-arena
+      description: "Real-time trading simulation powered by Databricks Zerobus"
+      
+      # App configuration
+      config:
+        app_manifest: app.yaml
+      
+      # Source code location
+      source_code_path: .
+      
+      # Permissions (update with your service principal)
+      # permissions:
+      #   - service_principal_name: "portfolio-service-principal"
+      #     level: CAN_MANAGE
+
+targets:
+  dev:
+    mode: development
+    workspace:
+      host: ${DATABRICKS_HOST}
+  
+  prod:
+    mode: production
+    workspace:
+      host: ${DATABRICKS_HOST}

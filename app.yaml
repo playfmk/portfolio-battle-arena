@@ -1,0 +1,32 @@
+# Databricks App Configuration for Portfolio Battle Arena
+# This file configures the app deployment settings
+
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+env:
+  - name: DATABRICKS_CATALOG
+    value: fintech_demo
+  
+  - name: DATABRICKS_SCHEMA
+    value: portfolio
+  
+  - name: ENABLE_ZEROBUS_WRITER
+    value: "true"
+  
+  - name: ENABLE_DIRECT_DELTA_WRITER
+    value: "true"
+  
+  # Service Principal credentials (set these in Databricks)
+  # - name: DATABRICKS_CLIENT_ID
+  #   value: your-client-id-here
+  
+  # - name: DATABRICKS_CLIENT_SECRET
+  #   value: your-client-secret-here
+  
+  # - name: DATABRICKS_WAREHOUSE_ID
+  #   value: your-warehouse-id-here
+
+resources:
+  # App compute resources
+  cpu: "1"
+  memory: "2Gi"
